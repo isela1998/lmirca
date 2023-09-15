@@ -153,7 +153,7 @@ class Product(models.Model):
     type_product = models.ForeignKey(Type_product, on_delete=models.PROTECT, verbose_name="Tipo")
     product = models.CharField(max_length=150, verbose_name='Producto')
     brand = models.CharField(max_length=150, verbose_name='Marca')
-    description = models.TextField(max_length=180, verbose_name='Descripción', null=True, blank=True)
+    description = models.TextField(max_length=9999, verbose_name='Descripción', null=True, blank=True)
     price = models.DecimalField(default=0.00, max_digits=30, decimal_places=2, verbose_name="Precio sin IVA")
     cost = models.DecimalField(default=0.00, max_digits=30, decimal_places=2, verbose_name="Precio costo")
     price_dl = models.DecimalField(default=0.00, max_digits=30, decimal_places=2, verbose_name="Precio venta")
