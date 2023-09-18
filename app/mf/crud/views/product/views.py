@@ -43,9 +43,9 @@ class ProductListView(LoginRequiredMixin, ValidatePermissionMixin, TemplateView)
                 data = []
                 for i in Product.objects.using(db).all():
                     item = i.toJSON()
-                    if(i.quantity < 10):
+                    if(i.quantity < 5):
                         css = 'badge color1 fill-available text-light pointer-1'
-                    elif(i.quantity > 10):
+                    elif(i.quantity > 5):
                         css = 'badge color2 fill-available text-light pointer-1'
                     item['css'] = css
                     data.append(item)                 

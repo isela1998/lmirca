@@ -142,28 +142,51 @@ $(function () {
     });
 
     $('select[name="method_pay"]').on('change', function () {
+      let methodName = $('select[name="method_pay"] option:selected').text();
       if (this.value == 1) {
         document.getElementById('id_received').disabled = true;
         document.getElementById('id_received').value = 0.0;
+      } else if(methodName.includes("($)")){
+        document.getElementById('id_received').disabled = false;
+        document.getElementById('id_received').value = $('input[name="totalDlR"]').val();
+      } else if(methodName.includes("(Bs)")){
+        document.getElementById('id_received').disabled = false;
+        document.getElementById('id_received').value = $('input[name="totalBsR"]').val();
       } else document.getElementById('id_received').disabled = false;
 
       getDifference();
     });
 
     $('select[name="method_pay1"]').on('change', function () {
+      let methodName = $('select[name="method_pay1"] option:selected').text();
       if (this.value == 1) {
         document.getElementById('id_received1').disabled = true;
         document.getElementById('id_received1').value = 0.0;
+      } else if(methodName.includes("($)")){
+        document.getElementById('id_received1').disabled = false;
+        document.getElementById('id_received1').value = $('input[name="totalDlR"]').val();
+      } else if(methodName.includes("(Bs)")){
+        document.getElementById('id_received1').disabled = false;
+        document.getElementById('id_received1').value = $('input[name="totalBsR"]').val();
       } else document.getElementById('id_received1').disabled = false;
+
 
       getDifference();
     });
 
     $('select[name="method_pay2"]').on('change', function () {
+      let methodName = $('select[name="method_pay2"] option:selected').text();
       if (this.value == 1) {
         document.getElementById('id_received2').disabled = true;
         document.getElementById('id_received2').value = 0.0;
+      } else if(methodName.includes("($)")){
+        document.getElementById('id_received2').disabled = false;
+        document.getElementById('id_received2').value = $('input[name="totalDlR"]').val();
+      } else if(methodName.includes("(Bs)")){
+        document.getElementById('id_received2').disabled = false;
+        document.getElementById('id_received2').value = $('input[name="totalBsR"]').val();
       } else document.getElementById('id_received2').disabled = false;
+
 
       getDifference();
     });
