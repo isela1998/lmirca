@@ -79,7 +79,7 @@ var sales = {
           class: 'text-center tdLarger',
           orderable: false,
           render: function (data, type, row) {
-            return `<input type="text" onclick="selectThis(this)" name="quantity" style="width: 30px; font-size: 20px;" class="form-control form-control-sm input-sm text-center" autocomplete="off" value="${row.quantity}">`;
+            return `<input type="text" onclick="selectThis(this)" name="quantity" style="width: 60px;" class="form-control form-control-sm input-sm text-center" autocomplete="off" value="${row.quantity}">`;
           },
         },
         {

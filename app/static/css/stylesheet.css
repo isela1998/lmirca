@@ -628,6 +628,10 @@ span.pdtSale:hover {
     background-color: #3ba113!important;
 }
 
+div.wd-50px{
+    width: 50px!important;
+}
+
 .a-creditNote {
     font-size: 15px;
 }
