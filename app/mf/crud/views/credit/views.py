@@ -165,7 +165,7 @@ class CreditReportPdfView(LoginRequiredMixin, ValidatePermissionMixin, ListView)
                 'total': total,
                 'comp': dataCompany,
                 'url': getStaticUrl(),
-                'icon': '{}{}'.format(settings.MEDIA_URL, dataCompany['logo']),
+                'icon': 'https://lmirca-a40392b65a3a.herokuapp.com/media/img/logo/logooo-removebg-preview_M3hSL20.png',
             }
             html = template.render(context)
             response = HttpResponse(content_type='application/pdf')

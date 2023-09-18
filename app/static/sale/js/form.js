@@ -38,7 +38,7 @@ var sales = {
   list: function () {
     this.calculate_invoice();
     tableProducts = $('#tableProducts').DataTable({
-      responsive: true,
+      responsive: false,
       autoWidth: false,
       destroy: true,
       data: this.items.products,
