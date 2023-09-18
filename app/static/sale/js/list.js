@@ -54,7 +54,7 @@ function getData(start, end) {
     paging: true,
     info: false,
     pagingType: 'simple_numbers',
-    responsive: false,
+    responsive: true,
     autoWidth: false,
     destroy: true,
     deferRender: true,
