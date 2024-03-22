@@ -50,7 +50,7 @@ class ProductListView(LoginRequiredMixin, ValidatePermissionMixin, TemplateView)
                             css = 'badge color2 fill-available text-light pointer-1'
                         item['css'] = css
                         data.append(item)
-                     except Exception as e:
+                    except Exception as e:
                         data['error'] = str(e)            
             elif action == 'add':
                 perms = ['add_product']
