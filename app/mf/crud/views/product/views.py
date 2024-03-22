@@ -41,7 +41,7 @@ class ProductListView(LoginRequiredMixin, ValidatePermissionMixin, TemplateView)
             action = request.POST['action']
             if action == 'searchdata':
                 data = []
-                for i in Product.objects.using(db).all():
+                for i in Product.objects.using(db).all().exclude(category__name='BODEGA'):
                     item = i.toJSON()
                     if(i.quantity < 5):
                         css = 'badge color1 fill-available text-light pointer-1'
