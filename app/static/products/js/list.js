@@ -28,14 +28,14 @@ function getData() {
     },
     columns: [
       { data: 'code' },
-      { data: 'category.name' },
-      { data: 'type_product.name' },
-      { data: 'product' },
-      { data: 'description' },
-      { data: 'quantity' },
-      { data: 'cost' },
-      { data: 'price_dl' },
-      { data: 'price_bs' },
+      // { data: 'category.name' },
+      // { data: 'type_product.name' },
+      // { data: 'product' },
+      // { data: 'description' },
+      // { data: 'quantity' },
+      // { data: 'cost' },
+      // { data: 'price_dl' },
+      // { data: 'price_bs' },
       { data: 'id' },
     ],
     dom: '<"myCustomClass"f>rt<"bottom"lp><"clear">',
@@ -47,29 +47,29 @@ function getData() {
       $('#data').removeClass('dataTables_filter');
     },
     columnDefs: [
-      {
-        targets: [-7],
-        orderable: true,
-        render: function (data, type, row) {
-          let quantity = '<span>' + row.brand + ' ' + data + '</span>';
-          return quantity;
-        },
-      },
-      {
-        targets: [-5],
-        class: 'text-center',
-        orderable: false,
-        render: function (data, type, row) {
-          let quantity = `<span class="${row.css}" style="width: 30px;">${parseInt(data)}</span`;
-          return quantity;
-        },
-      },
-      {
-        targets: [-2, -3, -4],
-        class: 'text-center',
-        orderable: false,
-        render: $.fn.dataTable.render.number('.', ',', 2),
-      },
+      // {
+      //   targets: [-7],
+      //   orderable: true,
+      //   render: function (data, type, row) {
+      //     let quantity = '<span>' + row.brand + ' ' + data + '</span>';
+      //     return quantity;
+      //   },
+      // },
+      // {
+      //   targets: [-5],
+      //   class: 'text-center',
+      //   orderable: false,
+      //   render: function (data, type, row) {
+      //     let quantity = `<span class="${row.css}" style="width: 30px;">${parseInt(data)}</span`;
+      //     return quantity;
+      //   },
+      // },
+      // {
+      //   targets: [-2, -3, -4],
+      //   class: 'text-center',
+      //   orderable: false,
+      //   render: $.fn.dataTable.render.number('.', ',', 2),
+      // },
       {
         targets: [-1],
         class: 'text-center',
