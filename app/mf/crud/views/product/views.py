@@ -41,14 +41,17 @@ class ProductListView(LoginRequiredMixin, ValidatePermissionMixin, TemplateView)
             action = request.POST['action']
             if action == 'searchdata':
                 data = []
-                for i in Product.objects.using(db).all().exclude(category__name='BODEGA', quantity=0):
+                for i in Product.objects.using(db).all():
                     item = i.toJSON()
-                    if(i.quantity < 5):
-                        css = 'badge color1 fill-available text-light pointer-1'
-                    elif(i.quantity > 5):
-                        css = 'badge color2 fill-available text-light pointer-1'
-                    item['css'] = css
-                    data.append(item)                 
+                    try:
+                        if(i.quantity < 5):
+                            css = 'badge color1 fill-available text-light pointer-1'
+                        elif(i.quantity > 5):
+                            css = 'badge color2 fill-available text-light pointer-1'
+                        item['css'] = css
+                        data.append(item)
+                     except Exception as e:
+                        data['error'] = str(e)            
             elif action == 'add':
                 perms = ['add_product']
                 group = request.user.groups.first()
