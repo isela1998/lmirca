@@ -41,7 +41,7 @@ class ProductListView(LoginRequiredMixin, ValidatePermissionMixin, TemplateView)
             action = request.POST['action']
             if action == 'searchdata':
                 data = []
-                for i in Product.objects.using(db).all()[:200]:
+                for i in Product.objects.using(db).all():
                     item = i.toJSON()
                     try:
                         if(i.quantity < 5):
